@@ -52,6 +52,33 @@
         grid-template-columns: 1fr;
     }
 }
+    .faq {
+    margin: 40px 0;
+}
+
+.faq-item {
+    margin: 10px 0;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 15px;
+    text-align: left;
+    background: #f5eee5;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 15px;
+    background: #fffaf4;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
 </style> 
 </head>
 <body>
@@ -117,11 +144,57 @@
             <h2>Забронируйте столик</h2>
         </section>
     </main>
+<section class="faq" id="faq">
+    <h2>Частые вопросы</h2>
 
+    <div class="faq-item">
+        <button class="faq-question">Можно прийти с собакой?</button>
+        <div class="faq-answer">
+            Да, мы рады воспитанным собакам. Миска с водой стоит у входа.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">Есть растительное молоко?</button>
+        <div class="faq-answer">
+            Да: овсяное, миндальное и кокосовое, без доплаты.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">Можно купить зерно домой?</button>
+        <div class="faq-answer">
+            Да, пачки по 250 г стоят на полке у кассы. Молоть бесплатно.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">До скольки держите бронь?</button>
+        <div class="faq-answer">
+            15 минут. Опаздываете — позвоните, подождём.
+        </div>
+    </div>
+</section>
     <footer id="contacts">
         <p>г. Алматы, ул. Абая, 12</p>
         <p>Ежедневно 8:00–22:00</p>
     </footer>
+<script>
+const faqItems = document.querySelectorAll(".faq-item");
 
+faqItems.forEach(item => {
+    const question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", () => {
+        faqItems.forEach(other => {
+            if (other !== item) {
+                other.classList.remove("active");
+            }
+        });
+
+        item.classList.toggle("active");
+    });
+});
+</script>
 </body>
 </html>
