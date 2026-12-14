@@ -108,17 +108,46 @@
     font-size: 28px;
     cursor: pointer;
 } 
+    .burger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .burger {
+        display: block;
+    }
+
+    #navMenu {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        background: #f5eee5;
+        padding: 20px;
+    }
+
+    #navMenu.active {
+        display: flex;
+    }
+}
 </style> 
 </head>
 <body>
 
     <header>
         <h1>Зерно</h1>
-        <nav>
-            <a href="#menu">Меню</a>
-            <a href="#booking">Бронь</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
+      <button class="burger" id="burger">
+    ☰
+</button>
+
+<nav id="navMenu">
+    <a href="#menu">Меню</a>
+    <a href="#booking">Бронь</a>
+    <a href="#contacts">Контакты</a>
+</nav> 
     </header>
 
     <main>
