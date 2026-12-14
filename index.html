@@ -22,10 +22,47 @@
         <a href="#booking">Забронировать столик</a>
 
         <section id="menu">
-            <h2>Меню</h2>
-            <p>Капучино — 1200 ₸</p>
-            <p>Флэт уайт — 1400 ₸</p>
-        </section>
+    <h2>Наше меню</h2>
+
+    <div class="menu-tabs">
+        <button class="tab active" data-filter="all">Всё</button>
+        <button class="tab" data-filter="coffee">Кофе</button>
+        <button class="tab" data-filter="breakfast">Завтраки</button>
+        <button class="tab" data-filter="other">Другие напитки</button>
+    </div>
+
+    <div class="menu-list">
+        <div class="menu-card" data-category="coffee">
+            <h3>Капучино</h3>
+            <p>1200 ₸</p>
+        </div>
+
+        <div class="menu-card" data-category="coffee">
+            <h3>Флэт уайт</h3>
+            <p>1400 ₸</p>
+        </div>
+
+        <div class="menu-card" data-category="coffee">
+            <h3>Лавандовый раф</h3>
+            <p>1600 ₸</p>
+        </div>
+
+        <div class="menu-card" data-category="breakfast">
+            <h3>Сырники</h3>
+            <p>1800 ₸</p>
+        </div>
+
+        <div class="menu-card" data-category="breakfast">
+            <h3>Круассан с ветчиной</h3>
+            <p>1900 ₸</p>
+        </div>
+
+        <div class="menu-card" data-category="other">
+            <h3>Матча латте</h3>
+            <p>1500 ₸</p>
+        </div>
+    </div>
+</section>
 
         <section id="booking">
             <h2>Забронируйте столик</h2>
