@@ -4,6 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Зерно кофеханасы</title>
+<style>
+.menu-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.tab {
+    padding: 12px 20px;
+    border: 1px solid #8b6045;
+    border-radius: 25px;
+    background: white;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #8b6045;
+    color: white;
+}
+
+.menu-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.menu-card {
+    padding: 25px;
+    background: #f5eee6;
+    border-radius: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .menu-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 375px) {
+    .menu-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style> 
 </head>
 <body>
 
