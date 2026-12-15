@@ -292,6 +292,26 @@ modal.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") hideModal();
 });
+    // TABS - меню категориялары
+const tabs = document.querySelectorAll(".tab");
+const menuCards = document.querySelectorAll(".menu-card");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        tabs.forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+
+        menuCards.forEach(card => {
+            if (filter === "all" || card.dataset.category === filter) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
 </script>
 </body>
 </html>
