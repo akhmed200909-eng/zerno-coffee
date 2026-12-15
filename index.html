@@ -312,6 +312,21 @@ tabs.forEach(tab => {
         });
     });
 });
+// MOBILE MENU
+const burger = document.getElementById("burger");
+const navMenu = document.getElementById("navMenu");
+
+if (burger && navMenu) {
+    burger.addEventListener("click", () => {
+        navMenu.classList.toggle("open");
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+        });
+    });
+}
 </script>
 </body>
 </html>
