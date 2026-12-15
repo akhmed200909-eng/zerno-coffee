@@ -133,6 +133,21 @@
         display: flex;
     }
 }
+    @media (max-width: 768px) {
+    #navMenu {
+        display: none;
+        flex-direction: column;
+    }
+
+    #navMenu.open {
+        display: flex;
+    }
+
+    #burger {
+        display: block;
+        cursor: pointer;
+    }
+}
 </style> 
 </head>
 <body>
@@ -327,6 +342,7 @@ if (burger && navMenu) {
         });
     });
 }
+   
 </script>
 </body>
 </html>
