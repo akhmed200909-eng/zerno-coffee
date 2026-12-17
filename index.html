@@ -4,7 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Зерно кофеханасы</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf4;
+    color: #3b2920;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #f5eee5;
+}
+
+header h1 {
+    margin: 0;
+    color: #8b6045;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #3b2920;
+}
+
+nav a:hover {
+    color: #8b6045;
+}
+
+.burger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+main {
+    padding: 40px 8%;
+}
+
+main > h1 {
+    font-size: 38px;
+}
+
+main > p {
+    font-size: 18px;
+    color: #705c4e;
+}
+
+main > a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    background: #8b6045;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+section {
+    margin: 50px 0;
+}
+
 .menu-tabs {
     display: flex;
     gap: 12px;
@@ -35,37 +109,21 @@
     padding: 25px;
     background: #f5eee6;
     border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.hidden {
-    display: none;
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-@media (max-width: 768px) {
-    .menu-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-s
-    #burger {
-    display: block;
+.menu-card h3 {
+    color: #8b6045;
 }
 
-#navMenu {
-    display: none;
-    flex-direction: column;
-}
-
-#navMenu.open {
-    display: flex;
-}
-
-@media (max-width: 375px) {
-    .menu-list {
-        grid-template-columns: 1fr;
-    }
-}
-    .faq {
-    margin: 50px 0;
+.faq {
+    padding: 20px 8%;
 }
 
 .faq-item {
@@ -98,17 +156,16 @@ s
 .faq-item.active .faq-answer {
     display: block;
 }
-   .modal {
+
+.modal {
     display: none;
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(0, 0, 0, 0.6);
     justify-content: center;
     align-items: center;
+    padding: 15px;
 }
 
 .modal-content {
@@ -126,204 +183,208 @@ s
     background: none;
     font-size: 28px;
     cursor: pointer;
-} 
-    .burger {
-    display: none;
-    font-size: 28px;
-    background: none;
-    border: none;
-    cursor: pointer;
 }
 
-@media (max-width: 600px) {
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #f5eee5;
+}
+
+@media (max-width: 768px) {
+    .menu-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+
     .burger {
         display: block;
     }
 
-    #navMenu {
+    nav {
         display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
         flex-direction: column;
         gap: 15px;
-        background: #f5eee5;
         padding: 20px;
+        background: #f5eee5;
+        z-index: 100;
     }
 
-    #navMenu.active {
+    nav.open {
         display: flex;
-    }
-}
-    @media (max-width: 768px) {
-    #navMenu {
-        display: none;
-        flex-direction: column;
     }
 
-    #navMenu.open {
-        display: flex;
+    main {
+        padding: 30px 5%;
     }
-        
-#burger {
-    display: block;
-    font-size: 25px;
-    background: none;
-    border: none;
-    cursor: pointer;
 }
-  .faq-answer { display: none; }
-.faq-item.open .faq-answer { display: block; }
-.faq-question { cursor: pointer; }  
-</style> 
+
+@media (max-width: 375px) {
+    .menu-list {
+        grid-template-columns: 1fr;
+    }
+
+    main > h1 {
+        font-size: 28px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Зерно</h1>
-      <button class="burger" id="burger">
-    ☰
-</button>
+<header>
+    <h1>Зерно</h1>
 
-<nav id="navMenu">
-    <a href="#menu">Меню</a>
-    <a href="#booking">Бронь</a>
-    <a href="#contacts">Контакты</a>
-</nav> 
-    </header>
+    <button class="burger" id="burger"
+        aria-label="Открыть меню"
+        aria-expanded="false">
+        ☰
+    </button>
 
-    <main>
-        <h1>Кофе, который обжариваем сами</h1>
-        <p>Свежая обжарка каждую неделю. Завтраки весь день.</p>
-        <a href="#booking">Забронировать столик</a>
+    <nav id="navMenu">
+        <a href="#menu">Меню</a>
+        <a href="#booking">Бронь</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
 
-        <section id="menu">
-    <h2>Наше меню</h2>
+<main>
+    <h1>Кофе, который обжариваем сами</h1>
+    <p>Свежая обжарка каждую неделю. Завтраки весь день.</p>
+    <a href="#booking">Забронировать столик</a>
 
-    <div class="menu-tabs">
-        <button class="tab active" data-filter="all">Всё</button>
-        <button class="tab" data-filter="coffee">Кофе</button>
-        <button class="tab" data-filter="breakfast">Завтраки</button>
-        <button class="tab" data-filter="other">Другие напитки</button>
-    </div>
+    <section id="menu">
+        <h2>Наше меню</h2>
 
-    <div class="menu-list">
-        <div class="menu-card" data-category="coffee">
-            <h3>Капучино</h3>
-            <p>1200 ₸</p>
+        <div class="menu-tabs">
+            <button class="tab active" data-filter="all">Всё</button>
+            <button class="tab" data-filter="coffee">Кофе</button>
+            <button class="tab" data-filter="breakfast">Завтраки</button>
+            <button class="tab" data-filter="other">Другие напитки</button>
         </div>
 
-        <div class="menu-card" data-category="coffee">
-            <h3>Флэт уайт</h3>
-            <p>1400 ₸</p>
-        </div>
+        <div class="menu-list">
 
-        <div class="menu-card" data-category="coffee">
-            <h3>Лавандовый раф</h3>
-            <p>1600 ₸</p>
-        </div>
+            <div class="menu-card" data-category="coffee">
+                <h3>Капучино</h3>
+                <p>1200 ₸</p>
+            </div>
 
-        <div class="menu-card" data-category="breakfast">
-            <h3>Сырники</h3>
-            <p>1800 ₸</p>
-        </div>
+            <div class="menu-card" data-category="coffee">
+                <h3>Флэт уайт</h3>
+                <p>1400 ₸</p>
+            </div>
 
-        <div class="menu-card" data-category="breakfast">
-            <h3>Круассан с ветчиной</h3>
-            <p>1900 ₸</p>
-        </div>
+            <div class="menu-card" data-category="coffee">
+                <h3>Лавандовый раф</h3>
+                <p>1600 ₸</p>
+            </div>
 
-        <div class="menu-card" data-category="other">
-            <h3>Матча латте</h3>
-            <p>1500 ₸</p>
-        </div>
-    </div>
-</section>
+            <div class="menu-card" data-category="breakfast">
+                <h3>Сырники</h3>
+                <p>1800 ₸</p>
+            </div>
 
-        <section id="booking">
-            <h2>Забронируйте столик</h2>
-        </section>
-    </main>
+            <div class="menu-card" data-category="breakfast">
+                <h3>Круассан с ветчиной</h3>
+                <p>1900 ₸</p>
+            </div>
+
+            <div class="menu-card" data-category="other">
+                <h3>Матча латте</h3>
+                <p>1500 ₸</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="booking">
+        <h2>Забронируйте столик</h2>
+        <p>Ждём вас в нашей кофейне!</p>
+    </section>
+</main>
+
 <section class="faq">
-  <h2>Частые вопросы</h2>
+    <h2>Частые вопросы</h2>
 
-  <div class="faq-item">
-    <button type="button" class="faq-question">Можно ли прийти с собакой?</button>
-    <div class="faq-answer">Да, мы рады воспитанным собакам. Миска с водой стоит у входа.</div>
-  </div>
+    <div class="faq-item">
+        <button type="button" class="faq-question">
+            Можно ли прийти с собакой?
+        </button>
+        <div class="faq-answer">
+            Да, мы рады воспитанным собакам. Миска с водой стоит у входа.
+        </div>
+    </div>
 
-  <div class="faq-item">
-    <button type="button" class="faq-question">Есть растительное молоко?</button>
-    <div class="faq-answer">Да: овсяное, миндальное и кокосовое, без доплаты.</div>
-  </div>
+    <div class="faq-item">
+        <button type="button" class="faq-question">
+            Есть растительное молоко?
+        </button>
+        <div class="faq-answer">
+            Да: овсяное, миндальное и кокосовое, без доплаты.
+        </div>
+    </div>
 
-  <div class="faq-item">
-    <button type="button" class="faq-question">Можно купить зерно домой?</button>
-    <div class="faq-answer">Да, пачки по 250 г стоят на полке у кассы. Молоть бесплатно.</div>
-  </div>
+    <div class="faq-item">
+        <button type="button" class="faq-question">
+            Можно купить зерно домой?
+        </button>
+        <div class="faq-answer">
+            Да, пачки по 250 г стоят на полке у кассы. Молоть бесплатно.
+        </div>
+    </div>
 
-  <div class="faq-item">
-    <button type="button" class="faq-question">До скольки держите бронь?</button>
-    <div class="faq-answer">15 минут. Опаздываете — позвоните, подождём.</div>
-  </div>
+    <div class="faq-item">
+        <button type="button" class="faq-question">
+            До скольки держите бронь?
+        </button>
+        <div class="faq-answer">
+            15 минут. Опаздываете — позвоните, подождём.
+        </div>
+    </div>
 </section>
-    <div class="modal" id="menuModal">
+
+<div class="modal" id="menuModal">
     <div class="modal-content">
-        <button class="modal-close">&times;</button>
+        <button class="modal-close" aria-label="Закрыть">&times;</button>
         <h2 id="modalTitle"></h2>
         <p id="modalDescription"></p>
         <p id="modalPrice"></p>
     </div>
 </div>
-</main>
-    <footer id="contacts">
-        <p>г. Алматы, ул. Абая, 12</p>
-        <p>Ежедневно 8:00–22:00</p>
-    </footer>
+
+<footer id="contacts">
+    <p>г. Алматы, ул. Абая, 12</p>
+    <p>Ежедневно 8:00–22:00</p>
+</footer>
+
 <script>
-const faqItems = document.querySelectorAll(".faq-item");
 
-faqItems.forEach(item => {
-    const question = item.querySelector(".faq-question");
+// MOBILE MENU
+const burger = document.getElementById("burger");
+const navMenu = document.getElementById("navMenu");
 
-    question.addEventListener("click", () => {
-        faqItems.forEach(other => {
-            if (other !== item) {
-                other.classList.remove("active");
-            }
-        });
-
-        item.classList.toggle("active");
-    });
+burger.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", isOpen);
 });
-    const modal = document.getElementById("menuModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const modalPrice = document.getElementById("modalPrice");
-const closeModal = document.querySelector(".modal-close");
 
-document.querySelectorAll(".menu-card").forEach(card => {
-    card.addEventListener("click", () => {
-        modalTitle.textContent = card.querySelector("h3").textContent;
-        modalPrice.textContent = card.querySelector("p").textContent;
-        modalDescription.textContent = "Дәмді әрі жаңа дайындалған өнім.";
-        modal.style.display = "flex";
-        document.body.style.overflow = "hidden";
+navMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
     });
 });
 
-function hideModal() {
-    modal.style.display = "none";
-    document.body.style.overflow = "";
-}
-
-closeModal.addEventListener("click", hideModal);
-
-modal.addEventListener("click", event => {
-    if (event.target === modal) hideModal();
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") hideModal();
-});
-    // TABS - меню категориялары
+// MENU FILTERS
 const tabs = document.querySelectorAll(".tab");
 const menuCards = document.querySelectorAll(".menu-card");
 
@@ -343,32 +404,61 @@ tabs.forEach(tab => {
         });
     });
 });
-// MOBILE MENU
-const burger = document.getElementById("burger");
-const navMenu = document.getElementById("navMenu");
 
-if (burger && navMenu) {
-    burger.addEventListener("click", () => {
-        navMenu.classList.toggle("open");
-    });
-
-    navMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("open");
-        });
-    });
-}
 // FAQ
-const items = document.querySelectorAll('.faq-item');
-items.forEach(item => {
-  const btn = item.querySelector('.faq-question');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    const isOpen = item.classList.contains('open');
-    items.forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
-  });
-});  
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+    item.querySelector(".faq-question").addEventListener("click", () => {
+        faqItems.forEach(other => {
+            if (other !== item) {
+                other.classList.remove("active");
+            }
+        });
+
+        item.classList.toggle("active");
+    });
+});
+
+// MODAL
+const modal = document.getElementById("menuModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalPrice = document.getElementById("modalPrice");
+const closeModal = document.querySelector(".modal-close");
+
+menuCards.forEach(card => {
+    card.addEventListener("click", () => {
+        modalTitle.textContent = card.querySelector("h3").textContent;
+        modalPrice.textContent = card.querySelector("p").textContent;
+        modalDescription.textContent =
+            "Дәмді әрі жаңа дайындалған өнім.";
+
+        modal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    });
+});
+
+function hideModal() {
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+}
+
+closeModal.addEventListener("click", hideModal);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        hideModal();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        hideModal();
+    }
+});
+
 </script>
+
 </body>
 </html>
